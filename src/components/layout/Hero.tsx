@@ -17,7 +17,7 @@ import {
 export function Hero() {
   const { t, i18n } = useTranslation();
 
-  const resume = i18n.language === "ru" ? "resume-ru.pdf" : "resume-en.pdf";
+  const cv = i18n.language === "ru" ? "cv-ru.pdf" : "cv-en.pdf";
 
   return (
     <>
@@ -52,7 +52,7 @@ export function Hero() {
               <p>{t("developer")}</p>
             </div>
           </BoxReveal>
-          
+
           <div className='mt-10'>
             <BoxReveal boxColor={"#71717A"} duration={0.5}>
               <div className="flex items-center content-center space-x-1">
@@ -69,7 +69,7 @@ export function Hero() {
                   <a className='h-auto w-auto' href="https://stackoverflow.com/users/10961991/k0oda" target='_blank'><FaStackOverflow /></a>
                 </Button>
                 <Button asChild variant="ghost">
-                  <a className='h-auto w-auto' href={resume} target="_blank">{t("resume")} <FaFileDownload /></a>
+                  <a className='h-auto w-auto' href={cv} target="_blank">{t("cv")} <FaFileDownload /></a>
                 </Button>
               </div>
             </BoxReveal>
