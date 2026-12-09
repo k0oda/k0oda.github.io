@@ -1,7 +1,7 @@
 {
-  "name": "rc-portfolio",
+  "name": "profile",
   "private": true,
-  "homepage": "https://k0oda.github.io/rc-portfolio/",
+  "homepage": "https://k0oda.github.io/profile/",
   "version": "0.1.0",
   "type": "module",
   "scripts": {

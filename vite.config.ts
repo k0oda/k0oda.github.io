@@ -34,5 +34,5 @@ export default defineConfig({
       usePolling: true,
     },
   },
-  base: '/rc-portfolio/',
+  base: '/profile/',
 })
