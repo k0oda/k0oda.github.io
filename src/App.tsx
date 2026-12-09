@@ -5,7 +5,7 @@ import "@/lib/i18n";
 
 import { useTranslation } from "react-i18next";
 
-import GridPattern from "@/components/ui/grid-pattern";
+import { Dither } from '@/components/ui/dither';
 import { ModeToggle } from '@/components/ui/mode-toggle';
 import { LanguageToggle } from './components/ui/lang-toggle';
 
@@ -18,18 +18,18 @@ export function App() {
 
   useEffect(() => {
     i18n.changeLanguage(navigator.language);
-  }, []);
+  }, [i18n]);
 
   return (
     <>
-      <GridPattern
-        width={20}
-        height={20}
-        className={cn(
-          "[mask-image:linear-gradient(to_bottom_right,white,transparent,transparent)] ",
-        ) + ' fixed'}
+      <Dither
+        pattern="aurora"
+        colors="hsl(var(--foreground))"
+        intensity={0.6}
+        interactive={true}
+        className={cn("fixed")}
       />
-      <div className='absolute top-10 right-10 flex items-center space-x-2'>
+      <div className="absolute top-10 right-10 flex items-center space-x-2">
         <LanguageToggle />
         <ModeToggle />
       </div>

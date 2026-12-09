@@ -67,7 +67,7 @@ i18n.use(initReactI18next).init({
         omsk: "Омск",
         russia: "Россия",
         selfTaught: "Самоучка,",
-        developmentEnjoyer: "наслаждающийся программированием",
+        developmentEnjoyer: "любящий разрабатывать",
         yearsExperience: "лет рабочего опыта",
         skills: "Навыки",
 

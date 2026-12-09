@@ -70,23 +70,27 @@ export function MagicCard({
   }, [gradientSize, mouseX, mouseY]);
 
   return (
-    <div
-      ref={cardRef}
-      className={cn(
-        "group relative flex size-full overflow-hidden rounded-xl bg-card/35 border-zinc-500 border-r-2 border-b-2 duration-200 hover:-translate-y-1 hover:-translate-x-1 hover:shadow-xl transition-all",
-        className,
-      )}
-    >
-      <div className="relative z-10">{children}</div>
-      <motion.div
-        className="pointer-events-none absolute -inset-px rounded-xl opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-        style={{
-          background: useMotionTemplate`
-            radial-gradient(${gradientSize}px circle at ${mouseX}px ${mouseY}px, ${gradientColor}, transparent 100%)
-          `,
-          opacity: gradientOpacity,
-        }}
-      />
+    <div className="relative size-full">
+      <div className="absolute inset-0 rounded-xl bg-black/20 dark:bg-black/50 translate-x-1 translate-y-1 scale-100 group-hover:scale-[1.03] transition-transform duration-200" />
+
+      <div
+        ref={cardRef}
+        className={cn(
+          "group relative flex size-full overflow-hidden rounded-xl bg-card/35 border-zinc-500 border-r-2 border-b-2 transition-transform duration-200 hover:-translate-y-1 hover:-translate-x-1",
+          className,
+        )}
+      >
+        <div className="relative z-10">{children}</div>
+        <motion.div
+          className="pointer-events-none absolute -inset-px rounded-xl opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+          style={{
+            background: useMotionTemplate`
+              radial-gradient(${gradientSize}px circle at ${mouseX}px ${mouseY}px, ${gradientColor}, transparent 100%)
+            `,
+            opacity: gradientOpacity,
+          }}
+        />
+      </div>
     </div>
   );
 }
