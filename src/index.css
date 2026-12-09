@@ -66,11 +66,18 @@
 @layer base {
   * {
     @apply border-border;
-    @apply cursor-none !important;
   }
   body {
     @apply bg-background text-foreground;
     @apply font-geist;
     @apply overflow-hidden;
+  }
+
+  @media (pointer: fine) {
+    body,
+    a,
+    button {
+        cursor: none;
+    }
   }
 }
