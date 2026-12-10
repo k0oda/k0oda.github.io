@@ -8,6 +8,7 @@ import App from './App.tsx'
 
 import { ThemeProvider } from "next-themes";
 import SmoothScroll from '@/components/smooth-scroll';
+import { PageErrorBoundary, CursorErrorBoundary } from '@/components/error-boundary';
 
 import AnimatedCursor from 'react-animated-cursor';
 
@@ -65,10 +66,14 @@ function AnimatedCursorGate() {
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <ThemeProvider defaultTheme="dark" attribute="class" enableSystem>
-      <SmoothScroll>
-        <App />
-      </SmoothScroll>
-      <AnimatedCursorGate />
+      <PageErrorBoundary>
+        <SmoothScroll>
+          <App />
+        </SmoothScroll>
+      </PageErrorBoundary>
+      <CursorErrorBoundary>
+        <AnimatedCursorGate />
+      </CursorErrorBoundary>
     </ThemeProvider>
   </StrictMode>,
 )

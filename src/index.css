@@ -78,4 +78,12 @@
         cursor: none;
     }
   }
+
+  html.native-cursor body {
+    cursor: auto;
+  }
+  html.native-cursor a,
+  html.native-cursor button {
+    cursor: pointer;
+  }
 }
