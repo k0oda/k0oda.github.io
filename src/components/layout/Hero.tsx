@@ -65,11 +65,11 @@ export function Hero() {
                 <div className="flex items-center content-center space-x-1">
                   {SOCIALS.map((s) => (
                     <Button key={s.href} asChild variant="ghost">
-                      <a className='h-auto w-auto' href={s.href} target='_blank' rel="noopener" aria-label={s.label}><s.icon aria-hidden="true" /></a>
+                      <a className='h-auto w-auto' href={s.href} target='_blank' rel="noopener" aria-label={s.label} data-umami-event="social-click" data-umami-event-network={s.label}><s.icon aria-hidden="true" /></a>
                     </Button>
                   ))}
                   <Button asChild variant="ghost">
-                    <a className='h-auto w-auto' href={cv} target="_blank" rel="noopener">{t("cv")} <FaFileDownload aria-hidden="true" /></a>
+                    <a className='h-auto w-auto' href={cv} target="_blank" rel="noopener" data-umami-event="cv-view" data-umami-event-lang={i18n.language}>{t("cv")} <FaFileDownload aria-hidden="true" /></a>
                   </Button>
                 </div>
               </BoxReveal>
