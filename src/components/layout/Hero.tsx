@@ -2,7 +2,9 @@ import "@/lib/i18n";
 
 import { useTranslation } from "react-i18next";
 
-import { FaGithub, FaStackOverflow, FaTelegramPlane, FaLinkedinIn, FaFileDownload } from "react-icons/fa";
+import { SOCIALS } from "@/data/socials";
+
+import { FaFileDownload } from "react-icons/fa";
 
 import BoxReveal from "@/components/ui/box-reveal";
 import { FlipWords } from "@/components/ui/flip-words";
@@ -61,20 +63,13 @@ export function Hero() {
             <div className='mt-10'>
               <BoxReveal boxColor={REVEAL_COLOR} duration={0.5}>
                 <div className="flex items-center content-center space-x-1">
+                  {SOCIALS.map((s) => (
+                    <Button key={s.href} asChild variant="ghost">
+                      <a className='h-auto w-auto' href={s.href} target='_blank' rel="noopener" aria-label={s.label}><s.icon aria-hidden="true" /></a>
+                    </Button>
+                  ))}
                   <Button asChild variant="ghost">
-                    <a className='h-auto w-auto' href="https://github.com/k0oda" target='_blank'><FaGithub /></a>
-                  </Button>
-                  <Button asChild variant="ghost">
-                    <a className='h-auto w-auto' href="https://t.me/dak0oda" target='_blank'><FaTelegramPlane /></a>
-                  </Button>
-                  <Button asChild variant="ghost">
-                    <a className='h-auto w-auto' href="https://www.linkedin.com/in/k0oda/" target='_blank'><FaLinkedinIn /></a>
-                  </Button>
-                  <Button asChild variant="ghost">
-                    <a className='h-auto w-auto' href="https://stackoverflow.com/users/10961991/k0oda" target='_blank'><FaStackOverflow /></a>
-                  </Button>
-                  <Button asChild variant="ghost">
-                    <a className='h-auto w-auto' href={cv} target="_blank">{t("cv")} <FaFileDownload /></a>
+                    <a className='h-auto w-auto' href={cv} target="_blank" rel="noopener">{t("cv")} <FaFileDownload aria-hidden="true" /></a>
                   </Button>
                 </div>
               </BoxReveal>
