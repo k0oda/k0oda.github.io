@@ -1,7 +1,7 @@
 {
   "name": "profile",
   "private": true,
-  "homepage": "https://k0oda.github.io/profile/",
+  "homepage": "https://k0oda.github.io/",
   "version": "0.1.0",
   "type": "module",
   "scripts": {
