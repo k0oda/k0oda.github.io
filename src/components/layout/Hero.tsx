@@ -22,7 +22,7 @@ const REVEAL_COLOR = "hsl(var(--muted-foreground))";
 export function Hero() {
   const { t, i18n } = useTranslation();
 
-  const cv = i18n.language === "ru" ? "cv-ru.pdf" : "cv-en.pdf";
+  const cv = i18n.resolvedLanguage === "ru" ? "cv-ru.pdf" : "cv-en.pdf";
 
   return (
     <>
@@ -69,7 +69,7 @@ export function Hero() {
                     </Button>
                   ))}
                   <Button asChild variant="ghost">
-                    <a className='h-auto w-auto' href={cv} target="_blank" rel="noopener" data-umami-event="cv-view" data-umami-event-lang={i18n.language}>{t("cv")} <FaFileDownload aria-hidden="true" /></a>
+                    <a className='h-auto w-auto' href={cv} target="_blank" rel="noopener" data-umami-event="cv-view" data-umami-event-lang={i18n.resolvedLanguage}>{t("cv")} <FaFileDownload aria-hidden="true" /></a>
                   </Button>
                 </div>
               </BoxReveal>
