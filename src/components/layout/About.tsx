@@ -3,6 +3,7 @@ import "@/lib/i18n";
 import { useTranslation } from "react-i18next";
 
 import { SKILLS } from "@/data/skills";
+import { SERVICES } from "@/data/services";
 
 import { FaLocationDot, FaCircleDot, FaCode, FaRegCalendarDays, FaCaretRight } from "react-icons/fa6";
 
@@ -29,53 +30,53 @@ export function About() {
         </BlurFade>
 
         <div className="grid md:grid-cols-2 md:grid-rows-2 gap-10 mt-14">
-          <BlurFade delay={0.25 * 3} inView className="w-full h-full row-span-3">
+          <BlurFade delay={0.25 * 3} inView className="w-full h-full md:row-span-2">
             <MagicCard className="relative h-full" gradientColor={gradientColor}>
               <div className="relative h-full p-5 pb-7">
                 <div className="flex items-center">
-                    <h3 className="mt-2 mb-4 text-4xl font-bold">{t("aboutMe")}</h3>
+                  <h3 className="mt-2 mb-4 text-4xl font-bold">{t("aboutMe")}</h3>
                 </div>
                 <div className="flex flex-col items-start gap-1">
                   <div className="flex items-center gap-2">
-                    <FaCircleDot className="dark:text-muted-foreground" />
+                    <FaCircleDot className="dark:text-muted-foreground" aria-hidden="true" />
                     <span><span className="dark:text-muted-foreground font-semibold dark:font-normal">{age}</span> {t("yearsOld")}</span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <FaLocationDot className="dark:text-muted-foreground" />
+                    <FaLocationDot className="dark:text-muted-foreground" aria-hidden="true" />
                     <span>{t("basedIn")} <span className="dark:text-muted-foreground font-semibold dark:font-normal">{t("omsk")}, {t("russia")}</span></span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <FaCode className="dark:text-muted-foreground" />
+                    <FaCode className="dark:text-muted-foreground" aria-hidden="true" />
                     <span><span className="dark:text-muted-foreground font-semibold dark:font-normal">{t("selfTaught")}</span> {t("developmentEnjoyer")}</span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <FaRegCalendarDays className="dark:text-muted-foreground" />
+                    <FaRegCalendarDays className="dark:text-muted-foreground" aria-hidden="true" />
                     <span><span className="dark:text-muted-foreground font-semibold dark:font-normal">6+</span> {t("yearsExperience")}</span>
                   </div>
                   <Separator className="my-2" />
                   <div>
                     <p className="text-pretty">
-                      <span className="dark:text-muted-foreground font-bold"><FaCaretRight className="inline" /></span>
+                      <span className="dark:text-muted-foreground font-bold"><FaCaretRight className="inline" aria-hidden="true" /></span>
                       <span>{t("aboutSumParagraph1")} <span className="dark:text-muted-foreground font-semibold dark:font-normal">{t("batch")}</span>.</span>
                     </p>
                     <p>
-                      <span className="dark:text-muted-foreground font-bold"><FaCaretRight className="inline" /></span>
+                      <span className="dark:text-muted-foreground font-bold"><FaCaretRight className="inline" aria-hidden="true" /></span>
                       <span>{t("aboutSumParagraph2")}</span>
                     </p>
                     <p>
-                      <span className="dark:text-muted-foreground font-bold"><FaCaretRight className="inline" /></span>
+                      <span className="dark:text-muted-foreground font-bold"><FaCaretRight className="inline" aria-hidden="true" /></span>
                       <span>{t("aboutSumParagraph3_1")} <span className="dark:text-muted-foreground font-semibold dark:font-normal">{t("python")}</span>{t("aboutSumParagraph3_2")}</span>
                     </p>
                     <p>
-                      <span className="dark:text-muted-foreground font-bold"><FaCaretRight className="inline" /></span>
+                      <span className="dark:text-muted-foreground font-bold"><FaCaretRight className="inline" aria-hidden="true" /></span>
                       <span>{t("aboutSumParagraph4")}</span>
                     </p>
                     <p>
-                      <span className="dark:text-muted-foreground font-bold"><FaCaretRight className="inline" /></span>
+                      <span className="dark:text-muted-foreground font-bold"><FaCaretRight className="inline" aria-hidden="true" /></span>
                       <span>{t("aboutSumParagraph5")}</span>
                     </p>
                     <p>
-                      <span className="dark:text-muted-foreground font-bold"><FaCaretRight className="inline" /></span>
+                      <span className="dark:text-muted-foreground font-bold"><FaCaretRight className="inline" aria-hidden="true" /></span>
                       <span>
                         {t("aboutSumParagraph6_1")}
                         <span className="dark:text-muted-foreground font-semibold dark:font-normal"> {t("tool")}</span>
@@ -92,18 +93,20 @@ export function About() {
             <MagicCard className="relative h-full" gradientColor={gradientColor}>
               <div className="relative h-full p-5 pb-7">
                 <div className="flex items-center">
-                    <h3 className="mt-2 mb-4 text-4xl font-bold">{t("skills")}</h3>
+                  <h3 className="mt-2 mb-4 text-4xl font-bold">{t("skills")}</h3>
                 </div>
-                <div className="flex flex-wrap gap-2">
+                <ul className="flex flex-wrap gap-2">
                   {SKILLS.map((s, idx) => (
-                    <BlurFade key={idx} delay={0.25 * (4 + 0.5 * idx)} inView className="m-0 p-0">
-                      <Badge variant="secondary" className="flex items-center gap-2 py-2">
-                        <span className="dark:text-muted-foreground">{<s.icon />}</span>
-                        <span>{s.title}</span>
-                      </Badge>
-                    </BlurFade>
+                    <li key={s.title}>
+                      <BlurFade key={idx} delay={0.25 * (4 + 0.5 * idx)} inView className="m-0 p-0">
+                        <Badge variant="secondary" className="flex items-center gap-2 py-2">
+                          <s.icon className="dark:text-muted-foreground" aria-hidden="true" />
+                          <span>{s.title}</span>
+                        </Badge>
+                      </BlurFade>
+                    </li>
                   ))}
-                </div>
+                </ul>
               </div>
               <Meteors number={5} />
             </MagicCard>
@@ -112,42 +115,18 @@ export function About() {
             <MagicCard className="relative h-full" gradientColor={gradientColor}>
               <div className="relative h-full p-5 pb-7">
                 <div className="flex items-center">
-                    <h3 className="mt-2 mb-4 text-4xl font-bold">{t("services")}</h3>
+                  <h3 className="mt-2 mb-4 text-4xl font-bold">{t("services")}</h3>
                 </div>
-                <div className="flex flex-wrap gap-2">
-                  <ul className="space-y-2">
-                    <BlurFade delay={0.25 * 5.5} inView className="w-full">
-                      <li className="flex items-center gap-2">
-                        <span className="dark:text-muted-foreground font-bold"><FaCaretRight /></span>
-                        {t("backendEngineering")}
-                      </li>
-                    </BlurFade>
-                    <BlurFade delay={0.25 * 6} inView className="w-full">
-                      <li className="flex items-center gap-2">
-                        <span className="dark:text-muted-foreground font-bold"><FaCaretRight /></span>
-                        {t("frontendCreation")}
-                      </li>
-                    </BlurFade>
-                    <BlurFade delay={0.25 * 6.5} inView className="w-full">
-                      <li className="flex items-center gap-2">
-                        <span className="dark:text-muted-foreground font-bold"><FaCaretRight /></span>
-                        {t("blockchainDevelopment")}
-                      </li>
-                    </BlurFade>
-                    <BlurFade delay={0.25 * 7} inView className="w-full">
-                      <li className="flex items-center gap-2">
-                        <span className="dark:text-muted-foreground font-bold"><FaCaretRight /></span>
-                        {t("automationAndQA")}
-                      </li>
-                    </BlurFade>
-                    <BlurFade delay={0.25 * 7} inView className="w-full">
-                      <li className="flex items-center gap-2">
-                        <span className="dark:text-muted-foreground font-bold"><FaCaretRight /></span>
-                        {t("architecting")}
-                      </li>
-                    </BlurFade>
-                  </ul>
-                </div>
+                <ul className="space-y-2">
+                  {SERVICES.map((s, idx) => (
+                    <li key={s}>
+                      <BlurFade delay={0.25 * (5.5 + 0.5 * idx)} inView className="flex items-center gap-2">
+                        <FaCaretRight className="dark:text-muted-foreground" aria-hidden="true" />
+                        {t(s)}
+                      </BlurFade>
+                    </li>
+                  ))}
+                </ul>
               </div>
             </MagicCard>
           </BlurFade>
