@@ -2,31 +2,9 @@ import "@/lib/i18n";
 
 import { useTranslation } from "react-i18next";
 
+import { SKILLS } from "@/data/skills";
+
 import { FaLocationDot, FaCircleDot, FaCode, FaRegCalendarDays, FaCaretRight } from "react-icons/fa6";
-import {
-  SiPython,
-  SiC,
-  SiCplusplus,
-  SiJavascript,
-  SiTypescript,
-  SiTailwindcss,
-  SiRust,
-  SiReact,
-  SiDjango,
-  SiCelery,
-  SiRedis,
-  SiSelenium,
-  SiPostgresql,
-  SiMysql,
-  SiSqlite,
-  SiMongodb,
-  SiClickhouse,
-  SiSqlalchemy,
-  SiAiohttp,
-  SiGit,
-  SiDocker,
-  SiNginx,
-} from "react-icons/si";
 
 import BlurFade from "@/components/ui/blur-fade";
 import { MagicCard } from "@/components/ui/magic-card";
@@ -40,93 +18,6 @@ export function About() {
   const timeDiff = Math.abs(new Date().getTime() - new Date('2005-01-18').getTime());
 
   const age = Math.floor((timeDiff / (1000 * 3600 * 24)) / 365.25);
-
-  const skills = [
-    {
-      title: "Python",
-      icon: <SiPython />,
-    },
-    {
-      title: "C",
-      icon: <SiC />,
-    },
-    {
-      title: "C++",
-      icon: <SiCplusplus />,
-    },
-    {
-      title: "TypeScript",
-      icon: <SiTypescript />,
-    },
-    {
-      title: "JavaScript",
-      icon: <SiJavascript />,
-    },
-    {
-      title: "TailwindCSS",
-      icon: <SiTailwindcss />,
-    },
-    {
-      title: "React",
-      icon: <SiReact />,
-    },
-    {
-      title: "Django",
-      icon: <SiDjango />,
-    },
-    {
-      title: "aiohttp",
-      icon: <SiAiohttp />,
-    },
-    {
-      title: "Selenium",
-      icon: <SiSelenium />,
-    },
-    {
-      title: "Celery",
-      icon: <SiCelery />,
-    },
-    {
-      title: "SQLAlchemy",
-      icon: <SiSqlalchemy />,
-    },
-    {
-      title: "MySQL",
-      icon: <SiMysql />,
-    },
-    {
-      title: "PostgreSQL",
-      icon: <SiPostgresql />,
-    },
-    {
-      title: "SQLite",
-      icon: <SiSqlite />,
-    },
-    {
-      title: "MongoDB",
-      icon: <SiMongodb />,
-    },
-    {
-      title: "ClickHouse",
-      icon: <SiClickhouse />,
-    },
-    {
-      title: "Redis",
-      icon: <SiRedis />,
-    },
-    {
-      title: "Git",
-      icon: <SiGit />,
-    },
-    {
-      title: "Docker",
-      icon: <SiDocker />,
-    },
-    {
-      title: "Nginx",
-      icon: <SiNginx />,
-    },
-  ]
 
   const { t } = useTranslation();
 
@@ -204,10 +95,10 @@ export function About() {
                     <h3 className="mt-2 mb-4 text-4xl font-bold">{t("skills")}</h3>
                 </div>
                 <div className="flex flex-wrap gap-2">
-                  {skills.map((s, idx) => (
+                  {SKILLS.map((s, idx) => (
                     <BlurFade key={idx} delay={0.25 * (4 + 0.5 * idx)} inView className="m-0 p-0">
                       <Badge variant="secondary" className="flex items-center gap-2 py-2">
-                        <span className="dark:text-muted-foreground">{s.icon}</span>
+                        <span className="dark:text-muted-foreground">{<s.icon />}</span>
                         <span>{s.title}</span>
                       </Badge>
                     </BlurFade>

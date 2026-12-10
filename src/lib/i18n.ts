@@ -96,4 +96,6 @@ i18n.use(initReactI18next).init({
   }
 });
 
+i18n.on("languageChanged", l => document.documentElement.lang = l);
+
 export default i18n;
